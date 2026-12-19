@@ -1,0 +1,31 @@
+const paths={
+ link:'<path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7l1.7-1.7"/>',
+ target:'<circle cx="12" cy="12" r="6"/><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>',
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+ angle:'<path d="M21 20H3L16 4M9 13a8 8 0 0 1 4 7"/><circle cx="19" cy="9" r="2"/>',
+ swap:'<path d="M5 4v16m14-16v16M2 8l3-4 3 4m8 8 3 4 3-4M12 3v2m0 6v2m0 6v2"/>',
+ prev:'<path fill="currentColor" d="M18 6 9 12l9 6z"/><path d="M6 6v12"/>',
+ next:'<path fill="currentColor" d="m6 6 9 6-9 6z"/><path d="M18 6v12"/>',
+ book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/>',
+ warn:'<path d="M12 3 2 21h20zM12 10v4m0 3v.1"/>',
+
+ body:'<circle cx="12" cy="4" r="2"/><path d="M5 8l4-1h6l4 1 3 6m-20 0 3-6m3 3 1 3-1 8m8-11-1 3 1 8m-4-6v6"/>',
+ dumbbell:'<path d="m7 7 10 10M3 8l5-5a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2l-5 5a1.5 1.5 0 0 1-2 0l-1-1a1.5 1.5 0 0 1 0-2ZM13 18l5-5a1.5 1.5 0 0 1 2 0l1 1a1.5 1.5 0 0 1 0 2l-5 5a1.5 1.5 0 0 1-2 0l-1-1a1.5 1.5 0 0 1 0-2ZM2 5l3-3m14 20 3-3"/>',
+ save:'<path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.7L5 21V4.5A1.5 1.5 0 0 1 6.5 3Z"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.8 2.8 0 1 1 4.4 2.3c-.9.6-1.6.9-1.6 2.4m0 3h.01"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+ bone:'<path d="M4.4 13.4a3 3 0 0 0 .5 6 3 3 0 1 0 5.8-1.5l7.1-7.1a3 3 0 1 0 1.5-5.9 3 3 0 1 0-5.9 1.5l-7 7a3 3 0 0 0-2-.0Z"/>',
+ expand:'<path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/>',
+ shrink:'<path d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ reset:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3m10 7h-3M12 22v-3M2 12h3"/>',
+ rotate:'<path d="M7.5 7.4C4.2 8.1 2 9.7 2 12c0 2.8 4.5 5 10 5s10-2.2 10-5c0-2.3-2.3-4-5.7-4.7M12 4v8m-3 2 3 3-3 3"/>',
+ play:'<path fill="currentColor" stroke="none" d="M5.5 4.8c0-1.6 1.55-2.4 2.93-1.6l12.1 7.15a1.9 1.9 0 0 1 0 3.3L8.43 20.8c-1.38.8-2.93 0-2.93-1.6Z"/>',
+ pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+ restart:'<path d="M3 4v6h6m-5.8 0a9 9 0 1 1 .9 6"/>',
+ filter:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',back:'<path d="m15 6-6 6 6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>'
+}
+export const icon=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+paths[n]+'</svg>'

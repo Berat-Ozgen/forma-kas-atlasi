@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1016">
+<title>Forma — 3B Kas Atlası</title>
+<meta name="description" content="Kas gruplarına dokun, egzersizleri keşfet ve hareket tekniğini etkileşimli üç boyutlu model üzerinde incele.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="./three.js">
+<link rel="preload" href="./forma.bin" as="fetch" crossorigin>
+</head>
+<body>
+<header>
+ <button class="brand" data-tab="map" aria-label="Forma ana ekran"><img src="logo.svg" alt="">FORMA</button>
+ <nav aria-label="Ana menü">
+  <button data-tab="map" class="active"><i data-i="body"></i>Kas Atlası</button>
+  <button data-tab="all"><i data-i="dumbbell"></i>Egzersizler</button>
+  <button data-tab="saved"><i data-i="save"></i>Kaydedilenler</button>
+ </nav>
+ <button class="help" data-act="help" aria-label="Kullanım rehberi"><i data-i="help"></i><span>Nasıl kullanılır?</span></button>
+</header>
+<main>
+ <section id="stage" aria-label="3B anatomi modeli">
+  <div id="ground"><div></div></div>
+  <div id="frame">
+   <canvas id="model" tabindex="0" aria-label="3B model. Döndürmek için sürükle veya yön tuşlarını kullan. Kas seçmek için dokun."></canvas>
+   <div id="jointView" hidden><svg width="100%" height="100%"><polyline id="jointLine"/><circle id="jointDot" r="4"/></svg><span id="jointLabel"></span></div>
+   <div id="loading" role="status"><span></span>Model hazırlanıyor</div>
+   <svg id="pointer" aria-hidden="true"><path></path><circle r="9"></circle><circle r="4"></circle></svg>
+   <button id="label" data-act="muscles" hidden>Göğüs</button>
+   <div id="hover" hidden></div>
+  </div>
+  <div id="layers" class="segments floating">
+   <button class="active" data-layer="muscles"><i data-i="layers"></i>Kaslar</button>
+   <button data-layer="focus" title="Seçili kası iskelet üzerinde göster"><i data-i="target"></i>Odak</button>
+   <button data-layer="skeleton"><i data-i="bone"></i>İskelet</button>
+  </div>
+  <button id="expand" data-act="expand" class="floating square" title="Genişlet" aria-label="Genişlet"><i data-i="expand"></i></button>
+  <div id="tools">
+   <div class="floating stack">
+    <button data-act="in" class="square" title="Yakınlaştır" aria-label="Yakınlaştır"><i data-i="plus"></i></button>
+    <button data-act="out" class="square" title="Uzaklaştır" aria-label="Uzaklaştır"><i data-i="minus"></i></button>
+   </div>
+   <button data-act="reset" class="floating square" title="Görünümü sıfırla" aria-label="Görünümü sıfırla"><i data-i="reset"></i></button>
+  </div>
+  <div class="hint"><i data-i="rotate"></i><span>Sürükleyerek döndür</span></div>
+  <button id="focusName" class="floating" data-act="muscles" hidden></button>
+  <div id="views" class="segments floating">
+   <button data-face="front" class="active">Ön</button>
+   <button data-face="side">Yan</button>
+   <button data-face="back">Arka</button>
+  </div>
+  <button data-face="default" hidden aria-hidden="true"></button><div id="demoMenu" hidden>
+   <button id="angles" class="floating square" data-act="angles" title="Modeldeki eklem açısını göster" aria-label="Eklem açısı"><i data-i="angle"></i></button>
+   <button id="flipSide" class="floating square" data-act="side" title="Diğer tarafı göster" aria-label="Taraf değiştir"><i data-i="swap"></i></button>
+   <button class="floating square" data-act="camera" title="Kamera açısı" aria-label="Kamera açısı"><i data-i="camera"></i></button>
+  </div>
+  <div id="phaseTag" hidden><span id="phaseName"></span><span id="breath"></span></div>
+  <div id="player" class="floating" hidden>
+   <button data-act="prev" title="Önceki evre" aria-label="Önceki evre"><i data-i="prev"></i></button>
+   <button data-act="play" aria-label="Duraklat" id="play"><i data-i="pause"></i></button>
+   <button data-act="next" title="Sonraki evre" aria-label="Sonraki evre"><i data-i="next"></i></button>
+   <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Hareketin ilerleyişi">
+   <button data-act="speed" title="Oynatma hızı" id="speed">1×</button>
+   <button data-act="repeat" title="Başa al" aria-label="Başa al"><i data-i="restart"></i></button>
+  </div>
+  <button class="floating" id="exitDemo" data-act="back" hidden><i data-i="close"></i>Hareketi kapat</button>
+ </section>
+ <aside aria-label="Egzersiz paneli"><div id="sidebar"></div></aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
