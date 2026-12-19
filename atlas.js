@@ -1,5 +1,5 @@
 import {Vector3} from './three.js';
-import {unpack,cameraFor,Raster,gpu} from './draw.js';
+import {unpack,cameraFor,Raster,gpu} from './draw.js?v=2.1';
 import {pose} from './pose.js';
 import {muscles,view} from './data.js';
 import {icon} from './icons.js';
@@ -23,8 +23,34 @@ function resize(){
  fit=Math.max(data.scale,data.span*H/W)
  state.scale=fit
  dp=Math.min(window.devicePixelRatio||1,render?2:1.7,Math.sqrt(2700000/(W*H)))
- if(!render&&ctx)dp=Math.min(1.65,Math.max(1.35,dp))
+ if(!render&&ctx)dp=Math.min(1.65,dp)
  invalidate()
+}
+function loadError(error){
+ console.error(error)
+ const status=$('#loading')
+ status.hidden=false
+ status.innerHTML='Model açılamadı.<button class="primary" data-act="reload">Tekrar dene</button>'
+}
+function useSoftware(error){
+ if(ctx)return
+ if(error)console.warn('Yazılımla çizime geçiliyor.',error)
+ render=null
+ // A canvas which has obtained WebGL cannot also supply a 2D context.
+ // Keep its pointer and keyboard listeners, and draw over it when necessary.
+ ctx=canvas.getContext('2d')
+ if(!ctx){
+  const surface=document.createElement('canvas')
+  surface.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+  surface.setAttribute('aria-hidden','true')
+  ctx=surface.getContext('2d')
+  if(!ctx){loadError(Error('2B çizim desteklenmiyor'));return}
+  canvas.after(surface)
+  canvas.style.opacity='0'
+ }
+ canvas.dataset.renderer='software'
+ ras=new Raster(model)
+ resize()
 }
 function draw(now){
  raf=0
@@ -47,12 +73,16 @@ function draw(now){
   cam=cameraFor(W,H,state);
   const ratio=!render&&(playing||move||marks.size)?Math.min(1,dp):dp;
   const w=Math.round(W*ratio),h=Math.round(H*ratio)
-  if(render)render(w,h,current,cam,state)
-  else{
-   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  if(render){
+   try{render(w,h,current,cam,state)}
+   catch(error){useSoftware(error);return}
+  }else if(ctx){
+   const surface=ctx.canvas
+   if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h}
    let pixels=ras.render(w,h,current,cam,state)
    ctx.putImageData(new ImageData(pixels,w,h),0,0)
   }
+  $('#loading').hidden=true
   if(state.id){sync();angleOverlay(current)}
   annotate()
  }
@@ -356,10 +386,12 @@ export async function init(cb){
   const raw=await res.arrayBuffer()
   const buf=new Uint8Array(raw)[0]===31?await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():raw
   model=unpack(buf);atlasFrame=pose()
-  try{render=gpu(canvas,model)}catch(e){console.warn(e)}
-  if(!render){ctx=canvas.getContext('2d');ras=new Raster(model)}
-  resize();$('#loading').hidden=true;
- }catch(e){
-  console.error(e);$('#loading').innerHTML='Model açılamadı.<button class="primary" data-act="reload">Tekrar dene</button>'
- }
+  try{render=gpu(canvas,model)}catch(error){useSoftware(error)}
+  if(render){
+   canvas.dataset.renderer='webgl2'
+   canvas.addEventListener('webglcontextlost',()=>useSoftware(),{once:true})
+  }else if(!ctx)useSoftware()
+  if(!ctx&&!render)return
+  resize()
+ }catch(error){loadError(error)}
 }

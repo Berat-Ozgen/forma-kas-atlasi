@@ -1,7 +1,7 @@
 import {structures} from './structures.js'
 import {muscles,levels,tools,exercises,byId} from './data.js'
 import {icon} from './icons.js'
-import {init,setAtlas,stageAction,animate,expand,highlight,layer,seek,stageSettings} from './atlas.js'
+import {init,setAtlas,stageAction,animate,expand,highlight,layer,seek,stageSettings} from './atlas.js?v=2.1'
 import {guide,part,pieces,bones,muscleURL,boneURL} from './anatomy.js'
 import {lesson,reference,general} from './lessons.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]

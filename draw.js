@@ -129,6 +129,10 @@ export function gpu(canvas,model){
  const ctx=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true})
  if(!ctx)return null;
  const render=new THREE.WebGLRenderer({canvas,context:ctx,antialias:true,alpha:true});
+ // Three.js normally only logs link errors and leaves a blank canvas.
+ render.debug.onShaderError=(gl,program,vs,fs)=>{
+  throw new Error([gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs)].filter(Boolean).join(' ')||'WebGL programı bağlanamadı')
+ }
  const scene=new THREE.Scene(),geom=new THREE.BufferGeometry();
  for(let a of ['normal','pos','skin','attr'])geom.setAttribute(a==='pos'?'position':a,new THREE.BufferAttribute(model[a],['pos','normal'].includes(a)?3:4));
  const baseIndex=new THREE.BufferAttribute(model.index,1);geom.setIndex(baseIndex);
@@ -149,7 +153,8 @@ export function gpu(canvas,model){
   gl_Position=projectionMatrix*modelViewMatrix*skinM*vec4(position,1.);
  }`,
  fragmentShader:`
- varying vec3 norm,info,objectPos;
+ varying vec3 norm,objectPos;
+ varying vec4 info;
  uniform float region,hover,layer,selectedBone;uniform vec4 helpers;
  void main(){
   vec3 n=normalize(norm);
@@ -216,5 +221,6 @@ export function gpu(canvas,model){
    let obj=props[i];obj.visible=true;obj.geometry=geo;obj.material=materials[tone];obj.matrix.copy(mat);obj.matrixWorldNeedsUpdate=true;
   })
   render.render(scene,cam)
+  if(ctx.isContextLost())throw new Error("WebGL bağlamı kayboldu")
  }
 }
